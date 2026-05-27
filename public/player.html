@@ -85,7 +85,12 @@
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
-        const socket = io();
+        const currentPath = window.location.pathname;
+        const basePath = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+        
+        const socket = io(window.location.origin, {
+            path: basePath + 'socket.io'
+        });
         let myId = null;
         let lastState = null;
 

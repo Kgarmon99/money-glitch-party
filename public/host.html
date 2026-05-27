@@ -133,7 +133,13 @@
     <script src="game-data.js"></script>
     
     <script>
-        const socket = io();
+        // Extract the path if we are running in a subdirectory (like GitHub Codespaces or specific proxy setups)
+        const currentPath = window.location.pathname;
+        const basePath = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+        
+        const socket = io(window.location.origin, {
+            path: basePath + 'socket.io'
+        });
         let lastState = null;
         let qrCodeObj = null;
 
